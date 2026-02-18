@@ -1,18 +1,34 @@
-# Report
-- December 4, 2024
-- Yerim Oh
+# 2023 Global Development & Prosperity
+Multivariate Clustering Analysis Using K-Means (R)
 
-## Title
-2023 Global Development & Prosperity Analysis by K-Means Clustering
+## Project Overview
+This project analyzes global development indicators to identify structural patterns of national prosperity using unsupervised learning techniques.
 
-## Abstract
-This study employs an unsupervised machine learning model to analyze the level of prosperity across countries based on the 2023 Legatum Prosperity Index data. The dataset includes various economic and social indicators (12 numerical variables) for 167 countries worldwide. The aim of this analysis is to cluster countries according to their prosperity levels and identify the key factors driving disparities in prosperity between nations. In an increasingly globalized world, understanding the factors that contribute to prosperity gaps is crucial. By utilizing the K-means clustering algorithm, this research groups countries with similar characteristics, emphasizing not only economic power but also the influence of various social factors on national prosperity. This approach seeks to provide deeper insights into the multi-dimensional aspects that shape prosperity beyond simple economic measures.
+Rather than ranking countries by a single metric such as GDP, this analysis explores whether multidimensional indicators reveal distinct clusters of development.
+
+**Key Question**:
+
+Can countries be grouped into meaningful development categories based on economic, social, and structural indicators?
+
+### Executive Summary
+
+This project applies K-means clustering to the 2023 Legatum Prosperity Index dataset (167 countries, 12 indicators) to uncover structural patterns in national prosperity.
+
+Rather than ranking countries by GDP alone, the analysis identifies multidimensional development groupings based on economic strength, governance, education, health, and social infrastructure.
+
+The results reveal distinct prosperity clusters and highlight how disparities between nations are driven not only by economic output but also by institutional and social factors.
 
 ## Datasets
 
 __2023 Global Country Development & Prosperity Index__ https://index.prosperity.com/rankings 
 
-This dataset contains rankings and indicators from the 2023 Legatum Prosperity Index, assessing various dimensions of prosperity and development across countries. There are 167 observations according to 167 countries and 12 numerical variables:
+This dataset contains rankings and indicators from the 2023 Legatum Prosperity Index, assessing various dimensions of prosperity and development across countries.
+
+- Cross-country macro-level indicators
+- Economic, demographic, and social variables
+- Cleaned and standardized prior to clustering
+
+There are 167 observations according to 167 countries and 12 numerical variables:
 
 • `SafetySecurity`: Freedom from conflict, terrorism, and crime
 
