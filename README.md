@@ -1,20 +1,58 @@
 # 2023 Global Development & Prosperity
-Unsupervised Learning Analysis of National Prosperity Patterns using K-Means (R)
+다차원 번영 지표 기반 국가 세분화 분석 | K-Means Clustering of National Prosperity Patterns (R)
 
-## Project Objective
-Traditional country comparisons often rely on a single metric such as GDP.
+## 비즈니스 맥락 | Business Context
 
-However, national prosperity is multidimensional — shaped not only by economic performance, but also by governance, social capital, health, education, and institutional quality.
+GDP 하나로 국가 발전 수준을 평가하는 것은 한계가 있습니다.
+이 프로젝트는 글로벌 시장 진출 전략, 투자 리스크 분류, 국제 정책 타겟팅 등 실무에서 제기되는 질문을 데이터로 접근합니다:
 
-This project aims to answer:
+"거버넌스, 경제 안정성, 사회 인프라 등 다차원 지표를 활용하면, 167개국을 의미 있는 구조적 그룹으로 세분화할 수 있는가?"
 
-**Can countries be structurally segmented into meaningful development groups using multidimensional prosperity indicators?**
+단순 순위 매기기가 아닌 **잠재적 구조 패턴(latent structure)**을 발견하는 비지도 학습 접근법을 사용했습니다. 이 방법론은 고객 세분화(customer segmentation), 시장 그룹화 등 비즈니스 분석에서 광범위하게 활용됩니다.
 
-Rather than ranking countries, this analysis focuses on identifying latent structural patterns using unsupervised learning.
+
+GDP alone fails to capture the full picture of national prosperity.
+This project addresses a question relevant to global market strategy, investment risk classification, and policy analysis:
+
+**"Can countries be structurally segmented into meaningful development groups using multidimensional prosperity indicators?"**
+
+Using K-Means clustering on 12 macro-level indicators across 167 countries, the analysis identifies latent structural groupings — the same segmentation methodology used in customer analytics, market classification, and operational benchmarking.
+
+## 주요 결과 | Key Findings
+- 엘보우 기법(Elbow Method)으로 최적 클러스터 수 K = 3 결정
+
+  Optimal cluster count K = 3 identified via Elbow Method (WCSS inflection point)
+- 3개 국가 그룹이 확인됨: 선진 경제권 / 전환 경제권 / 구조적 취약 경제권
+
+  Three structurally distinct country groups identified: Advanced / Transitional / Structurally Constrained
+- 거버넌스(Governance)와 경제 품질(EconomicQuality)이 클러스터 간 가장 큰 차별 변수로 식별됨
+
+  Governance and EconomicQuality were the dominant separating variables across cluster centroids
+- 클러스터 분류 결과가 실제 지역별 발전 지형(북미·서유럽 vs 동유럽·남미 vs 사하라 이남 아프리카)과 강하게 일치
+
+  Cluster assignments align strongly with real-world global development geography
+- 번영은 경제 지표만으로 설명되지 않으며, 거버넌스·사회 자본·제도적 안정성이 함께 작용하는 시스템적 구조임을 확인
+
+  Prosperity is systemic — institutional and social dimensions co-drive outcomes beyond economic metrics alone
+
+## 클러스터 결과 요약 | Cluster Summary
+ 
+| 클러스터 | 특성 | 대표 지역 |
+|---|---|---|
+| **Cluster 1** 선진 경제권 | 높은 거버넌스·안전·경제 품질, 낮은 내부 분산 | 북미, 서유럽, 오세아니아 |
+| **Cluster 2** 전환 경제권 | 대부분 지표 중간 수준, 불균등한 성장 구조 | 동유럽, 남미, 아시아 일부 |
+| **Cluster 3** 구조적 취약 경제권 | 낮은 거버넌스·경제 품질, 높은 내부 분산 | 사하라 이남 아프리카, 남아시아 일부 |
+  
+| Cluster | Characteristics | Geography |
+|---|---|---|
+| **Cluster 1** Structurally Advanced | High governance·safe security·strong economic quality, Homogeneous performance | North America, Western Europe, Oceania |
+| **Cluster 2** Transitional/Emerging | Moderate scores, Moderate internal variance | Latin America, Eastern Europe, parts of Asia |
+| **Cluster 3** Structurally Constrained | Low governance·economic quality, Higher variability | Sub-Saharan Africa, parts of South Asia |
 
 ## Datasets
 
 Source: __2023 Global Country Development & Prosperity Index__ (167 countries, 12 indicators)
+- 167개국 × 12개 다차원 번영 지표
 
 https://index.prosperity.com/rankings
 
@@ -36,9 +74,11 @@ Variable Used:
 
 `AverageScore` was excluded to avoid redundancy since it represents a composite of all indicators.
 
+> `AverageScore` 제외 — 12개 지표의 합성값이므로 중복 정보
+
 ## Analytical Framework
 
-### Step 1. Exploratory Data Analysis (EDA)
+### Step 1. 탐색적 데이터 분석 | Exploratory Data Analysis (EDA)
 
 Before clustering, I conducted a full structural exploration:
 
@@ -57,15 +97,22 @@ Before clustering, I conducted a full structural exploration:
 Most economic and governance-related indicators show strong positive correlations, suggesting underlying structural cohesion among high-performing countries.
 NaturalEnvironment and PersonalFreedom exhibited weaker correlations, indicating potential differentiating effects.
 
-### Step 2. Data Preprocessing
+### Step 2. 전처리 | Data Preprocessing
 Since K-means relies on Euclidean distance, all variables were normalized to ensure scale consistency.
+
+K-Means는 유클리드 거리 기반이므로 변수 단위 차이에 의한 왜곡 방지를 위해 전체 변수 정규화(normalization) 수행
+
 ![alt text](https://github.com/yerimoh-23/2023-Global-Development-Prosperity/blob/main/Graphs/normalization.png)
 
 Without normalization, variables with larger ranges (e.g., EconomicQuality) would dominate distance calculations.
 
-### Step 3. Determining Optimal K
+정규화 없이 진행 시 값의 범위가 큰 변수(예: EconomicQuality)가 거리 계산을 지배하는 문제 발생
+
+### Step 3. 클러스터 수 결정 | Optimal K Selection
 
 The Elbow Method was used to evaluate within-cluster sum of squares (WCSS).
+
+엘보우 기법(Elbow Method) 적용 — WCSS(Within-Cluster Sum of Squares) 감소율 분석
 
 - The number of clusters, K, is chosen at the point where the gain will drop giving an angle in the graph. As k increases, W(within-cluster sum of squares) decreases. We look for the “elbow” point, which is the point where the rate of decrease in W starts to level off. Therefore, our optimal value for k is 3. The total within-cluster sum of squares drops sharply at this point and then begins to level off, suggesting that adding more clusters beyond this point does not significantly improve the variance explained.
 
@@ -74,6 +121,8 @@ The Elbow Method was used to evaluate within-cluster sum of squares (WCSS).
 The curve showed a clear inflection at **K = 3**
 
 This suggests that three clusters capture the primary structural segmentation of global prosperity without unnecessary complexity.
+
+K=3에서 명확한 변곡점 확인 → 추가 클러스터가 설명력을 유의미하게 개선하지 않음
 
 ## Clustering Results
 
@@ -111,7 +160,7 @@ Interpretation: These nations demonstrate development momentum but lack institut
 
 Interpretation: Structural weaknesses in institutions and economic foundations limit prosperity. Performance gaps suggest heterogeneity even within underdeveloped systems.
 
-## Geographic Pattern
+## 지리적 분포 | Choropleth Map
 
 Mapping cluster assignments revealed clear regional structures:
 
@@ -154,12 +203,22 @@ Output metrics reviewed:
 - Between-cluster variance
 - Cluster centroids
 
-## Limitations & Future Improvements
-- K-Means assumes spherical clusters (Euclidean boundary)
-- Sensitive to initialization
-- Silhouette score not implemented (future improvement)
-- PCA visualization could improve cluster separability analysis
-- Alternative clustering (Hierarchical, GMM) comparison recommended
+## 한계 및 향후 개선 | Limitations & Future Improvements
+- K-Means는 구형(spherical) 클러스터 가정 — 비구형 분포에 취약
+
+  K-Means assumes spherical clusters (Euclidean boundary)
+- 초기값(initialization) 민감성 존재
+
+  Sensitive to initialization
+- 실루엣 점수(Silhouette Score) 미적용 → 향후 클러스터 품질 정량 검증 추가 필요
+
+  Silhouette score not implemented (future improvement)
+- PCA 시각화로 클러스터 분리 가능성 추가 탐색 가능
+
+  PCA visualization could improve cluster separability analysis
+- 계층적 클러스터링(Hierarchical), GMM 등 대안 모델과의 비교 분석 권장
+
+  Alternative clustering (Hierarchical, GMM) comparison recommended
 
 ## Final Takeaway
 This project shows that global prosperity is not a linear economic ranking but a multidimensional structural system.
